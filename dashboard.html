@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Multi Search Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #0f0f0f;
+    color: #f1f1f1;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 780px;
+  }
+  h1 {
+    font-size: 24px;
+    color: #ff4d4d;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  textarea {
+    width: 100%;
+    height: 180px;
+    resize: vertical;
+    background: #111;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .row label {
+    margin: 0;
+    white-space: nowrap;
+  }
+  input[type="number"] {
+    width: 80px;
+    background: #111;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  #startBtn {
+    background: #ff0000;
+    color: white;
+    flex: 1;
+  }
+  #startBtn:hover { background: #cc0000; }
+  #startBtn:disabled { background: #555; cursor: not-allowed; }
+  #stopBtn {
+    background: #333;
+    color: #fff;
+  }
+  #stopBtn:hover { background: #444; }
+  .status-line {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #4caf50;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-header h2 {
+    font-size: 15px;
+    margin: 0;
+    color: #eee;
+  }
+  .badge {
+    font-size: 12px;
+    background: #2a2a2a;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #ccc;
+  }
+  ul.log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  ul.log li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #111;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  ul.log li .kw { color: #fff; }
+  ul.log li .time { color: #777; }
+  .pending {
+    color: #888;
+    font-size: 13px;
+    padding: 10px 12px;
+    border: 1px dashed #333;
+    border-radius: 6px;
+  }
+  .empty {
+    color: #666;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>▶ YouTube Multi Keyword Search</h1>
+  <div class="subtitle">Har keyword ke liye alag tab, controlled delay ke saath — laptop pe ek dam load nahi padega.</div>
+
+  <div class="card">
+    <label for="keywords">Keywords (har line mein ek)</label>
+    <textarea id="keywords" placeholder="Hania Amir new drama&#10;Fawad Khan interview&#10;Mahira Khan viral video"></textarea>
+
+    <div class="row">
+      <label for="delay">Har tab ke beech gap (minutes):</label>
+      <input type="number" id="delay" value="1" min="0.1" step="0.1">
+    </div>
+
+    <div class="buttons">
+      <button id="startBtn">Start Queue</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+    <div class="status-line" id="statusLine"></div>
+  </div>
+
+  <div class="card">
+    <div class="progress-header">
+      <h2>Progress</h2>
+      <span class="badge" id="progressBadge">0 / 0</span>
+    </div>
+    <ul class="log" id="logList"></ul>
+    <div id="emptyMsg" class="empty">Abhi tak koi search nahi hui.</div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

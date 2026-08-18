@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Multi Keyword Search",
+  "version": "2.0",
+  "description": "Ek se zyada keywords daalo, full dashboard se manage karo, aur har keyword ka tab controlled delay ke saath khule.",
+  "permissions": ["tabs", "storage", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "YouTube Multi Search Dashboard"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
